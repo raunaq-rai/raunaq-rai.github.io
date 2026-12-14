@@ -1,7 +1,25 @@
 # Add one entry per paper, newest first. Fields: title, authors, year, journal,
 # volume, pages, status, arxiv, ads, doi, note. Bold your own name as
 # "**Rai, R. S.**". For a preprint, put the eprint id in `journal` and the
-# submission state in `status`.
+# submission state in `status`. Set `featured: true` on one entry to show it
+# under Recent on the home page (otherwise the newest is shown).
+- title: "DAJE-JWST Spectroscopy of the Lensed Little Red Dot A2744-QSO1: A Massive Black Hole Enshrouded in Dense Gas"
+  authors: "Zou, F., Gallo, E., Treu, T., Fontana, A., Roberts-Borsani, G., **Rai, R. S.**, Stiavelli, M., et al."
+  year: 2026
+  journal: arXiv:2611.37914
+  status: Submitted to AAS Journals
+  arxiv: https://arxiv.org/abs/2611.37914
+  ads: https://ui.adsabs.harvard.edu/abs/2026arXiv261137914Z
+  doi: https://doi.org/10.48550/arXiv.2611.37914
+- title: "Nearly pristine gas and hard ionizing radiation one billion years after the Big Bang"
+  authors: "Morishita, T., Stiavelli, M., Treu, T., Fontana, A., Roberts-Borsani, G., **Rai, R. S.**, Di Rosa, G., et al."
+  year: 2026
+  journal: arXiv:2611.27979
+  status: Submitted to Nature
+  featured: true
+  arxiv: https://arxiv.org/abs/2611.27979
+  ads: https://ui.adsabs.harvard.edu/abs/2026arXiv261127979M
+  doi: https://doi.org/10.48550/arXiv.2611.27979
 - title: "Precise C-N-O Abundances of Individual Galaxies in the First Billion Years from Ultra-Deep, Rest-UV-to-Optical JWST Spectroscopy"
   authors: "**Rai, R. S.**, Roberts-Borsani, G., Sanders, R., Shapley, A. E., Clarke, L., Oesch, P. A., Schaerer, D., Marques-Chaves, R., Meyer, R. A., Giovinazzo, E., Karthikeyan, S."
   year: 2026
