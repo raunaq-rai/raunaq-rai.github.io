@@ -1,12 +1,9 @@
 ---
 layout: default
 ---
-<header class="slim">
-  <a class="name" href="/">{{ site.data.site.name }}</a>
-  {% include nav.html %}
-</header>
-<div class="rule"></div>
-<div class="page-body">
+<header class="page-head">
+  <span class="mono-label"><b>&#9670;</b> {{ page.kicker | default: page.title }}</span>
   <h1>{{ page.title }}</h1>
-  {{ content }}
-</div>
+  {% if page.lede %}<p class="body-text measure">{{ page.lede }}</p>{% endif %}
+</header>
+{{ content }}

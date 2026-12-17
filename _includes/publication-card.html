@@ -1,11 +1,19 @@
 {% assign pub = include.pub %}
-<div class="card">
-  <div class="card-title">{{ pub.title }}</div>
-  <p class="body-text" style="margin:6px 0 8px">{{ pub.authors | markdownify | remove: '<p>' | remove: '</p>' }}</p>
-  <div class="card-meta pub-meta">{% if pub.status %}{{ pub.status }} &nbsp;·&nbsp; {% endif %}{{ pub.journal }}{% if pub.volume %}, {{ pub.volume }}{% endif %}{% if pub.pages %}, {{ pub.pages }}{% endif %} &nbsp;·&nbsp; {{ pub.year }}</div>
-  <div class="card-links" style="margin-top:8px">
-    {% if pub.arxiv %}<a class="link" href="{{ pub.arxiv }}">arXiv</a>{% endif %}
-    {% if pub.ads %} &nbsp;·&nbsp; <a class="link" href="{{ pub.ads }}">ADS</a>{% endif %}
-    {% if pub.doi %} &nbsp;·&nbsp; <a class="link" href="{{ pub.doi }}">DOI</a>{% endif %}
+{% assign lead = pub.authors | slice: 0, 5 %}
+<article class="card lock">
+  <div class="card-meta" style="margin-bottom:8px">{% if include.fresh %}<span class="pill fresh">Latest</span>{% endif %}{% if lead == "**Rai" %}<span class="pill lead">Lead author</span>{% endif %}{% if pub.status %}{{ pub.status }}{% endif %}</div>
+  <h3 class="card-title">{{ pub.title }}</h3>
+  {%- if pub.n_authors and pub.authors contains "et al." -%}
+    {%- assign shown = pub.authors | remove: "**" | remove: ", et al." | split: "., " | size -%}
+    {%- assign more = pub.n_authors | minus: shown -%}
+    <p class="authors">{{ pub.authors | remove: ", et al." | markdownify | remove: '<p>' | remove: '</p>' | strip }}, <span class="more-authors" title="{{ pub.n_authors }} authors in total">+{{ more }} authors</span></p>
+  {%- else -%}
+    <p class="authors">{{ pub.authors | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+  {%- endif %}
+  <div class="card-meta">{{ pub.journal }}{% if pub.volume %}, {{ pub.volume }}{% endif %}{% if pub.pages %}, {{ pub.pages }}{% endif %}{% unless include.log %} &middot; {{ pub.year }}{% endunless %}</div>
+  <div class="card-links">
+    {% if pub.arxiv %}<a href="{{ pub.arxiv }}">arXiv</a>{% endif %}
+    {% if pub.ads %}<a href="{{ pub.ads }}">ADS</a>{% endif %}
+    {% if pub.doi %}<a href="{{ pub.doi }}">DOI</a>{% endif %}
   </div>
-</div>
+</article>

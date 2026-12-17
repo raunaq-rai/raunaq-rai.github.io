@@ -2,54 +2,51 @@
 layout: page
 title: Research
 permalink: /research/
+kicker: Research programme
 spectrum: true
+lede: Chemical abundances in galaxies during the first billion years, measured from JWST/NIRSpec spectroscopy, and what they imply about early star formation and black hole growth.
 ---
-<p class="body-text measure" style="margin-top:16px">Chemical abundances in galaxies during the first
-billion years, measured from JWST/NIRSpec spectroscopy, and what they imply about early star
-formation and black hole growth.</p>
-
-<div class="rule" style="margin:30px 0 22px"></div>
-
-<div class="kicker">Publications</div>
-{% if site.data.publications and site.data.publications.size > 0 %}
-  {% for pub in site.data.publications %}
-    {% include publication-card.html pub=pub %}
-  {% endfor %}
-{% else %}
-  {% include placeholder.html message="My papers will appear here as they come out." %}
-{% endif %}
-
-<div class="rule" style="margin:30px 0 22px"></div>
-
-<div class="kicker">Explore the data</div>
-<h2 class="section-title">A stack of 135 galaxies at <i>z</i> &gt; 6</h2>
-<p class="body-text measure" style="margin-top:10px">Rest-frame 1000 to 7500 Å, from JWST NIRSpec.
-Drag across the panel to zoom, and the vertical scale re-fits to what is in view. Hover for
-wavelength, flux and uncertainty. Double-click to reset.</p>
-
-{% include spectrum.html %}
-
-<div class="rule" style="margin:30px 0 22px"></div>
-
-<div class="kicker">Observing programmes</div>
-{% for prog in site.data.programmes %}
-  <div class="card{% if prog.logo %} card-has-logo{% endif %}">
-    <div class="card-main">
-      <div class="card-head">
-        <span class="card-title">{{ prog.acronym }}</span>
-        {% unless prog.logo %}<span class="card-meta">JWST Cycle {{ prog.cycle }} &nbsp;·&nbsp; {{ prog.category }} {{ prog.id }}</span>{% endunless %}
-      </div>
-      <p class="body-text" style="margin:6px 0 10px">{{ prog.title }}</p>
-      <p class="body-text" style="margin:0 0 10px; color:var(--muted)">{{ prog.role }} &nbsp;·&nbsp; PI {{ prog.pi }} &nbsp;·&nbsp; {{ prog.hours }} hours allocated</p>
-      <div class="card-links">
-        <a class="link" href="{{ prog.url }}">Programme information</a>
-      </div>
+<section id="publications" aria-labelledby="pubs-h">
+  {% include section-head.html id="pubs-h" title="Publications" %}
+  {% if site.data.publications and site.data.publications.size > 0 %}
+    <div class="filters" data-filters role="group" aria-label="Filter publications">
+      <button type="button" data-filter="all" aria-pressed="true">All papers</button>
+      <button type="button" data-filter="lead" aria-pressed="false">Lead author</button>
     </div>
-    {% if prog.logo %}
-      <div class="card-aside">
-        <span class="card-meta">JWST Cycle {{ prog.cycle }} &nbsp;·&nbsp; {{ prog.category }} {{ prog.id }}</span>
-        <img class="card-logo" src="{{ prog.logo }}" width="104" height="104" alt="" aria-hidden="true">
+    <ol class="log">
+      {% for pub in site.data.publications %}
+        {% assign lead = pub.authors | slice: 0, 5 %}
+        <li data-lead="{% if lead == "**Rai" %}true{% else %}false{% endif %}">
+          <div class="stamp"><b>{{ pub.year }}</b>{{ pub.journal | split: ':' | first }}</div>
+          {% include publication-card.html pub=pub log=true %}
+        </li>
+      {% endfor %}
+    </ol>
+  {% else %}
+    {% include placeholder.html message="My papers will appear here as they come out." %}
+  {% endif %}
+</section>
+
+<section aria-labelledby="spec-h">
+  {% include section-head.html id="spec-h" title="A stack of 135 galaxies at z > 6" %}
+  <p class="body-text measure">Rest-frame 1000 to 7500 Å, from JWST NIRSpec. Drag across the panel to zoom, and
+  the vertical scale re-fits to what is in view. Hover for wavelength, flux and uncertainty. Double-click to
+  reset.</p>
+  {% include spectrum.html %}
+</section>
+
+<section id="programmes" aria-labelledby="prog-h">
+  {% include section-head.html id="prog-h" title="Observing programmes" %}
+  {% for prog in site.data.programmes %}
+    <article class="card lock{% if prog.logo %} card-has-logo{% endif %}">
+      <div class="card-main">
+        <div class="card-meta" style="margin-bottom:6px">JWST Cycle {{ prog.cycle }} &middot; {{ prog.category }} {{ prog.id }} &middot; {{ prog.hours }} h</div>
+        <h3 class="card-title" style="font-size:1.25rem">{{ prog.acronym }}</h3>
+        <p class="body-text" style="margin:4px 0 8px">{{ prog.title }}</p>
+        <div class="card-meta"><span class="pill{% if prog.role == 'Co-Investigator' %} fresh{% endif %}">{{ prog.role }}</span>PI {{ prog.pi }}</div>
+        <div class="card-links"><a href="{{ prog.url }}">Programme information</a></div>
       </div>
-    {% endif %}
-  </div>
-{% endfor %}
+      {% if prog.logo %}<img class="card-logo" src="{{ prog.logo }}" width="88" height="88" alt="" aria-hidden="true">{% endif %}
+    </article>
+  {% endfor %}
+</section>

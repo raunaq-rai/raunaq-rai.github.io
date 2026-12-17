@@ -1,6 +1,7 @@
 # One entry per talk, newest first; they render in file order.
 # Fields: title, note (optional), location, event (optional), date,
-# kind (optional: invited, contributed or poster).
+# kind (optional: invited, contributed or poster), coords (optional, shown
+# as a small venue coordinate).
 
 - title: A Population Study of the First Billion Years
   note: >-
@@ -9,6 +10,7 @@
     that govern it.
   event: DAJE collaboration meeting
   location: Rome
+  coords: 41.90°N 12.50°E
   date: October 2026
 
 - title: A Population Study of the First Billion Years
@@ -18,6 +20,7 @@
     that govern it.
   event: High-z meeting
   location: University of Toronto
+  coords: 43.66°N 79.40°W
   date: July 2026
 
 - title: A Population Study of the First Billion Years
@@ -27,4 +30,5 @@
     that govern it.
   event: Friday Late Afternoon Talks (FLATS)
   location: University College London
+  coords: 51.52°N 0.13°W
   date: April 2026

@@ -104,8 +104,21 @@
     return kept;
   }
 
-  var PAPER = '#FCFBF8', INK = '#16181C', RULE = '#E3DED3';
-  var ACCENT = '#1F3A5F', OXIDE = '#8C3A2B', MUTED = '#6E6E68';
+  // Colours come from CSS custom properties (--spec-*) so the panel follows the
+  // site theme; these defaults apply when a page does not define them.
+  var DEFAULTS = {
+    paper: '#FCFBF8', ink: '#16181C', rule: '#E3DED3', accent: '#1F3A5F',
+    oxide: '#8C3A2B', muted: '#6E6E68', text: '#3C3E42',
+    band: 'rgba(31, 58, 95, 0.14)', sel: 'rgba(31, 58, 95, 0.10)',
+    cross: 'rgba(31, 58, 95, 0.45)', font: 'Inter, sans-serif'
+  };
+  function readPalette(el) {
+    var css = getComputedStyle(el), out = {};
+    Object.keys(DEFAULTS).forEach(function (k) {
+      out[k] = css.getPropertyValue('--spec-' + k).trim() || DEFAULTS[k];
+    });
+    return out;
+  }
   var PAD = { top: 58, right: 14, bottom: 34, left: 52 };
 
   function mount(root) {
@@ -190,6 +203,7 @@
     function draw() {
       var d = state.data;
       if (!d) return;
+      var C = readPalette(root);
 
       var box = plotBox();
       var i0 = Math.max(0, indexOfWave(state.lo));
@@ -208,19 +222,19 @@
 
       function yToPx(v) { return box.y + box.h - ((v - y.lo) / (y.hi - y.lo)) * box.h; }
 
-      ctx.fillStyle = PAPER;
+      ctx.fillStyle = C.paper;
       ctx.fillRect(0, 0, cssWidth(), cssHeight());
 
       // Axes
-      ctx.strokeStyle = RULE;
+      ctx.strokeStyle = C.rule;
       ctx.lineWidth = 0.9;
       ctx.beginPath();
       ctx.moveTo(box.x, box.y); ctx.lineTo(box.x, box.y + box.h);
       ctx.moveTo(box.x, box.y + box.h); ctx.lineTo(box.x + box.w, box.y + box.h);
       ctx.stroke();
 
-      ctx.font = '10px Inter, sans-serif';
-      ctx.fillStyle = MUTED;
+      ctx.font = '10px ' + C.font;
+      ctx.fillStyle = C.muted;
 
       ctx.textAlign = 'center';
       ctx.textBaseline = 'top';
@@ -245,7 +259,7 @@
 
       // Zero line
       if (y.lo < 0 && y.hi > 0) {
-        ctx.strokeStyle = RULE;
+        ctx.strokeStyle = C.rule;
         ctx.beginPath();
         ctx.moveTo(box.x, yToPx(0)); ctx.lineTo(box.x + box.w, yToPx(0));
         ctx.stroke();
@@ -258,7 +272,7 @@
 
       // Uncertainty band
       if (state.show.band) {
-        ctx.fillStyle = 'rgba(31, 58, 95, 0.14)';
+        ctx.fillStyle = C.band;
         ctx.beginPath();
         var started = false;
         for (var i = i0; i <= i1; i++) {
@@ -276,7 +290,7 @@
       }
 
       // Trace
-      ctx.strokeStyle = INK;
+      ctx.strokeStyle = C.ink;
       ctx.lineWidth = 0.8;
       ctx.beginPath();
       var pen = false;
@@ -290,26 +304,26 @@
       ctx.restore();
 
       // Line identifications
-      ctx.font = '9.5px Inter, sans-serif';
+      ctx.font = '9.5px ' + C.font;
       if (state.show.emission) {
         drawLabels(chooseLabels(LINES, state.lo, state.hi, box.w, 11, 'emission'),
-                   ACCENT, box, true, absBand);
+                   C.accent, box, true, absBand);
       }
       if (state.show.absorption) {
         drawLabels(chooseLabels(LINES, state.lo, state.hi, box.w, 11, 'absorption'),
-                   OXIDE, box, false, absBand);
+                   C.oxide, box, false, absBand);
       }
 
       // Drag selection
       if (state.drag) {
-        ctx.fillStyle = 'rgba(31, 58, 95, 0.10)';
+        ctx.fillStyle = C.sel;
         var dx = Math.min(state.drag.x0, state.drag.x1);
         ctx.fillRect(dx, box.y, Math.abs(state.drag.x1 - state.drag.x0), box.h);
       }
 
       // Hover crosshair
       if (state.hover !== null && !state.drag) {
-        ctx.strokeStyle = 'rgba(31, 58, 95, 0.45)';
+        ctx.strokeStyle = C.cross;
         ctx.lineWidth = 0.7;
         ctx.beginPath();
         ctx.moveTo(state.hover, box.y); ctx.lineTo(state.hover, box.y + box.h);
@@ -317,8 +331,8 @@
       }
 
       // Axis titles
-      ctx.fillStyle = '#3C3E42';
-      ctx.font = '11px Inter, sans-serif';
+      ctx.fillStyle = C.text;
+      ctx.font = '11px ' + C.font;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'alphabetic';
       ctx.fillText('Rest wavelength  [Å]', box.x + box.w / 2, cssHeight() - 6);
@@ -418,7 +432,10 @@
       if (b - a >= 8) {
         var lo = xToWave(Math.max(box.x, a));
         var hi = xToWave(Math.min(box.x + box.w, b));
-        if (hi - lo > state.data.wave_step * 4) { state.lo = lo; state.hi = hi; }
+        if (hi - lo > state.data.wave_step * 4) {
+          state.lo = lo; state.hi = hi;
+          document.dispatchEvent(new CustomEvent('spectrumzoom'));
+        }
       }
       draw();
     });
@@ -445,6 +462,7 @@
     });
 
     window.addEventListener('resize', resize);
+    document.addEventListener('themechange', draw);
   }
 
   document.addEventListener('DOMContentLoaded', function () {

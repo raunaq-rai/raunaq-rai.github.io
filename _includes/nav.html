@@ -1,7 +1,11 @@
-<nav class="nav{% if include.row %} row{% endif %}" aria-label="Primary">
+<nav class="nav" aria-label="Primary">
   <a href="/"          {% if page.url == '/' %}aria-current="page"{% endif %}>About</a>
   <a href="/research/" {% if page.url contains '/research' %}aria-current="page"{% endif %}>Research</a>
   <a href="/talks/"    {% if page.url contains '/talks' %}aria-current="page"{% endif %}>Talks</a>
   <a href="/software/" {% if page.url contains '/software' %}aria-current="page"{% endif %}>Software</a>
   <a href="/cv/"       {% if page.url contains '/cv' %}aria-current="page"{% endif %}>CV</a>
+  <button type="button" class="theme-toggle" aria-label="Dark theme" aria-pressed="false">
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
+  </button>
 </nav>

@@ -1,6 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="RSR">
-  <rect width="64" height="64" rx="13" fill="#1F3A5F"/>
-  <text x="32" y="42.5" text-anchor="middle"
-        font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="600"
-        letter-spacing="-1.2" fill="#FCFBF8">RSR</text>
+  <path fill="#f2b441" d="M12 0H64V52L52 64H0V12Z"/>
+  <text x="32" y="41" text-anchor="middle" font-family="'Space Grotesk', 'Helvetica Neue', Arial, sans-serif"
+        font-size="23" font-weight="700" letter-spacing="0.5" fill="#0a1022">RSR</text>
 </svg>

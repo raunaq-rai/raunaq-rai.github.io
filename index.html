@@ -1,43 +1,84 @@
 ---
-layout: home
+layout: default
 title: About
 permalink: /
 ---
-<p class="body-text lede">Hey, I'm Raunaq Rai, an astrophysics PhD student at
-University College London, supervised by <a class="link" href="{{ site.data.site.supervisor.url }}">Dr. Guido
-Roberts-Borsani</a>. I use the James Webb Space Telescope, the most powerful telescope ever built,
-to study the first galaxies that formed in the Universe.</p>
+{% assign s = site.data.site %}
+{% assign first_author = 0 %}
+{% for p in site.data.publications %}{% assign lead = p.authors | slice: 0, 5 %}{% if lead == "**Rai" %}{% assign first_author = first_author | plus: 1 %}{% endif %}{% endfor %}
 
-<p class="body-text">Webb has opened up the first billion years of cosmic history to detailed study
-for the first time, and the galaxies it found there are not made of what we expected.</p>
+<div class="intro">
+  <div>
+    <h1>{{ s.name }}</h1>
+    <p class="affil">{{ s.role }}, {{ s.department }}, {{ s.institution }}.<br>
+      Supervised by <a class="link nowrap" href="{{ s.supervisor.url }}">{{ s.supervisor.name }}</a>.</p>
 
-<p class="body-text">The Big Bang produced almost exclusively hydrogen and helium (along with dark matter and energy). Every other
-element — the carbon in your body, the oxygen you breathe, the nitrogen in the air — was built
-inside stars and scattered back out into space when those stars died. Different kinds of stars build
-different elements, and they take very different amounts of time to do it: the most massive live and
-die within a few million years, while smaller ones take hundreds of millions. A galaxy's chemistry is
-therefore a record of which stars it has made, and how long it has been making them.</p>
+    <p class="lede"><span class="typed" data-type="Hey, I'm Raunaq. I use the James Webb Space Telescope, the most powerful telescope ever built, to study the first galaxies that formed in the Universe.">Hey, I'm Raunaq. I use the James Webb Space Telescope, the most powerful telescope ever built, to study the first galaxies that formed in the Universe.</span></p>
 
-<p class="body-text">That is what makes the early galaxies a puzzle. Many of them hold far more
-nitrogen, compared to oxygen, than the galaxies around us today — and so soon after the Big Bang,
-there has not been enough time for the usual sources of nitrogen to deliver it. Something about how
-these galaxies grew, and how they formed their stars, must have been different.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="/research/">View research <span class="arrow">&rarr;</span></a>
+      {% for email in s.emails limit: 1 %}<a class="btn" href="mailto:{{ email }}">Email</a>{% endfor %}
+      {% for link in s.links %}{% if link.url and link.url != '' %}<a class="btn" href="{{ link.url }}">{{ link.name }}</a>{% endif %}{% endfor %}
+    </div>
+  </div>
 
-<p class="body-text" style="margin-bottom:20px">Why that happens is not well understood, and it is what I
-work on. I ask whether the nitrogen excess is a quirk of a handful of unusual galaxies or the norm
-across the population, and constrain the mechanism(s) that cause it.</p>
+  <figure class="portrait lock">
+    <span class="scan" aria-hidden="true"></span>
+    <img src="/assets/img/portrait-800.jpg"
+         srcset="/assets/img/portrait-800.jpg 800w, /assets/img/portrait-1600.jpg 1600w"
+         sizes="250px" width="800" height="1038" alt="{{ s.name }}">
+  </figure>
+</div>
 
-<div class="rule" style="margin:4px 0 18px"></div>
+<section aria-labelledby="glance">
+  {% include section-head.html id="glance" title="At a glance" %}
+  <div class="telemetry">
+    {% assign vals = site.data.publications.size | append: "," | append: first_author | append: "," | append: site.data.programmes.size | append: "," | append: site.data.talks.size | split: "," %}
+    {% assign labels = "Papers,Lead-author,JWST programmes,Talks given" | split: "," %}
+    {% assign links = "/research/#publications,/research/#publications,/research/#programmes,/talks/" | split: "," %}
+    {% for v in vals %}{% assign n = v | plus: 0 %}
+    <a class="meter lock" href="{{ links[forloop.index0] }}">
+      <b>{{ n }}</b><span class="mono-label">{{ labels[forloop.index0] }}</span>
+      <span class="bar" aria-hidden="true">{% for i in (1..8) %}<i{% if i <= n %} class="on"{% endif %}></i>{% endfor %}</span>
+    </a>{% endfor %}
+  </div>
+</section>
 
-<p class="body-text">Before UCL I read Natural Sciences at Durham and stayed on for an MSc in Data
-Science, then did an MPhil in Data Intensive Science at Cambridge.</p>
+<section aria-labelledby="latest">
+  {% include section-head.html id="latest" title="Recent work" %}
+  {% assign recent = site.data.publications | where: "featured", true | first | default: site.data.publications.first %}
+  {% include publication-card.html pub=recent fresh=true %}
+</section>
 
-<p class="body-text">Away from the desk you'll find me playing hockey (for Richmond Hockey Club),
-on the golf course or on a tennis court. I am also building
-<strong>Bluebell AI</strong>, a startup working to level the playing field in education.
-<a class="link" href="https://bluebellai.org">bluebellai.org</a></p>
+<section aria-labelledby="explore">
+  {% include section-head.html id="explore" title="Explore the data" %}
+  <a class="mission lock" href="/research/#spectrum">
+    <span class="mission-text">
+      <span class="mono-label">Interactive &middot; JWST/NIRSpec</span>
+      <h3>135 galaxies from the first billion years</h3>
+      <p>A median stack of rest-frame UV and optical spectra at <i>z</i>&nbsp;&gt;&nbsp;6. Zoom into any
+      feature and read off wavelength, flux and uncertainty as you go.</p>
+      <span class="btn btn-primary">Open the explorer <span class="arrow">&rarr;</span></span>
+    </span>
+    <span class="mission-viz">
+      <img class="sprite" src="/assets/img/pixel/jwst.svg" width="40" height="40" alt="">
+      {% include spectrum-preview.svg %}
+      <span class="axis"><span class="mono-label">1000 &Aring;</span><span class="mono-label">Rest wavelength</span><span class="mono-label">5100 &Aring;</span></span>
+    </span>
+  </a>
+</section>
 
-<div class="rule" style="margin:18px 0"></div>
-<div class="kicker">Recent</div>
-{% assign recent = site.data.publications | where: "featured", true | first | default: site.data.publications.first %}
-{% include publication-card.html pub=recent %}
+<section aria-labelledby="offclock">
+  {% include section-head.html id="offclock" title="Off the clock" %}
+  <p class="body-text">Before UCL I read Natural Sciences at Durham and stayed on for an MSc in Data Science, then
+  did an MPhil in Data Intensive Science at Cambridge.</p>
+
+  <p class="body-text">Away from the desk you'll find me playing hockey (for Richmond Hockey Club), on the golf course
+  or on a tennis court. I am also building <strong>Bluebell AI</strong>, a startup working to level the playing field
+  in education. <a href="https://bluebellai.org">bluebellai.org</a></p>
+</section>
+
+<section aria-labelledby="contact">
+  {% include section-head.html id="contact" title="Contact" %}
+  {% include contact.html %}
+</section>

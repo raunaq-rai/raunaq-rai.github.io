@@ -2,22 +2,23 @@
 layout: page
 title: Talks
 permalink: /talks/
+kicker: Transmissions
+lede: Talks and seminars I have given.
 ---
 {% if site.data.talks and site.data.talks.size > 0 %}
-  <p class="body-text measure" style="margin-top:16px">Talks and seminars I have given.</p>
-
-  {% for talk in site.data.talks %}
-    <div class="card">
-      <div class="card-head">
-        <span class="val">{{ talk.location }}{% if talk.event %}, {{ talk.event }}{% endif %}{% if talk.kind %} &nbsp;·&nbsp; {{ talk.kind }}{% endif %}</span>
-        <span class="card-meta">{{ talk.date }}</span>
-      </div>
-      <div class="card-title" style="margin-top:7px">{{ talk.title }}</div>
-      {% if talk.note %}
-        <p class="body-text" style="margin:6px 0 0">{{ talk.note }}</p>
-      {% endif %}
-    </div>
-  {% endfor %}
+  <ol class="log">
+    {% for talk in site.data.talks %}
+      <li>
+        <div class="stamp"><b>{{ talk.date | split: ' ' | first | slice: 0, 3 }}</b>{{ talk.date | split: ' ' | last }}</div>
+        <article class="card lock">
+          <p class="where">{{ talk.location }}{% if talk.event %} &middot; {{ talk.event }}{% endif %}{% if talk.kind %} &middot; {{ talk.kind }}{% endif %}</p>
+          <h3 class="card-title">{{ talk.title }}</h3>
+          {% if talk.note %}<p class="body-text" style="margin:6px 0 0; font-size:.94rem">{{ talk.note }}</p>{% endif %}
+          {% if talk.coords %}<div class="coords" style="margin-top:10px">&#8853; {{ talk.coords }}</div>{% endif %}
+        </article>
+      </li>
+    {% endfor %}
+  </ol>
 {% else %}
   {% include placeholder.html message="Talks and conference contributions will be listed here." %}
 {% endif %}

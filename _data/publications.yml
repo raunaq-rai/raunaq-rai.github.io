@@ -1,10 +1,12 @@
 # Add one entry per paper, newest first. Fields: title, authors, year, journal,
-# volume, pages, status, arxiv, ads, doi, note. Bold your own name as
-# "**Rai, R. S.**". For a preprint, put the eprint id in `journal` and the
+# volume, pages, status, arxiv, ads, doi, note, n_authors. Bold your own name
+# as "**Rai, R. S.**". For a long author list, end `authors` with "et al." and
+# set `n_authors` to the full count: the card then shows "+N authors". For a preprint, put the eprint id in `journal` and the
 # submission state in `status`. Set `featured: true` on one entry to show it
 # under Recent on the home page (otherwise the newest is shown).
 - title: "DAJE-JWST Spectroscopy of the Lensed Little Red Dot A2744-QSO1: A Massive Black Hole Enshrouded in Dense Gas"
   authors: "Zou, F., Gallo, E., Treu, T., Fontana, A., Roberts-Borsani, G., **Rai, R. S.**, Stiavelli, M., et al."
+  n_authors: 37
   year: 2026
   journal: arXiv:2611.37914
   status: Submitted to AAS Journals
@@ -13,6 +15,7 @@
   doi: https://doi.org/10.48550/arXiv.2611.37914
 - title: "Nearly pristine gas and hard ionizing radiation one billion years after the Big Bang"
   authors: "Morishita, T., Stiavelli, M., Treu, T., Fontana, A., Roberts-Borsani, G., **Rai, R. S.**, Di Rosa, G., et al."
+  n_authors: 47
   year: 2026
   journal: arXiv:2611.27979
   status: Submitted to Nature

@@ -22,8 +22,9 @@ UA = (
 )
 API = (
     "https://fonts.googleapis.com/css2"
-    "?family=Source+Serif+4:wght@300;400;600"
-    "&family=Inter:wght@400;500;600"
+    "?family=Inter:wght@400;500;600;700"
+    "&family=Space+Grotesk:wght@500;600;700"
+    "&family=JetBrains+Mono:wght@400;600"
     "&display=swap"
 )
 
@@ -50,8 +51,8 @@ def main() -> None:
         raise SystemExit("No @font-face blocks found; the API response changed.")
 
     out: list[str] = [
-        "/* Source Serif 4 and Inter, self-hosted. Licensed under the SIL Open",
-        " Font License 1.1; see assets/fonts/OFL.txt. */",
+        "/* Inter, Space Grotesk and JetBrains Mono, self-hosted. Licensed under",
+        " the SIL Open Font License 1.1; see assets/fonts/OFL.txt. */",
         "",
     ]
 
@@ -59,11 +60,12 @@ def main() -> None:
     for stale in FONT_DIR.glob("*.woff2"):
         stale.unlink()
 
-    # Both families are variable fonts, so Google serves the SAME file for every
-    # weight in a subset and merely varies the font-weight declaration. Keyed on
-    # the remote URL, each file is fetched and stored once, and every @font-face
-    # block that uses it points at that one copy. Naming by weight instead would
-    # store three byte-identical files and make browsers download each of them.
+    # These are variable fonts, so Google serves the SAME file for every weight in
+    # a subset and merely varies the font-weight declaration. Keyed on the remote
+    # URL, each file is fetched and stored once, and every @font-face block that
+    # uses it points at that one copy. A static family would serve a different
+    # file per weight, so the weight is part of the name: without it the second
+    # weight would overwrite the first.
     by_url: dict[str, str] = {}
 
     for subset, block in blocks:
@@ -78,10 +80,11 @@ def main() -> None:
 
         remote = url_match.group(1)
         family = family_match.group(1).lower().replace(" ", "-")
+        weight = weight_match.group(1)
 
         name = by_url.get(remote)
         if name is None:
-            name = f"{family}-{subset}.woff2"
+            name = f"{family}-{weight}-{subset}.woff2"
             (FONT_DIR / name).write_bytes(fetch(remote))
             by_url[remote] = name
 
