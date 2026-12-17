@@ -17,6 +17,18 @@
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  {%- comment -%} Link previews: a plain RSR card, never the portrait. {%- endcomment %}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:title" content="{% if page.url == '/' %}{{ site.title }}{% else %}{{ page.title }} · {{ site.title }}{% endif %}">
+  <meta property="og:description" content="{{ page.description | default: page.lede | default: site.description | strip }}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <meta property="og:image" content="{{ site.url }}/assets/img/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RSR monogram: Raunaq Rai, PhD student in Physics and Astronomy at UCL">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{ site.url }}/assets/img/social-card.png">
 {%- if page.url == '/' -%}
 {%- assign s = site.data.site -%}
 {%- comment -%}
