@@ -40,8 +40,8 @@ lede: Chemical abundances in galaxies during the first billion years, measured f
   {% for prog in site.data.programmes %}
     <article class="card lock{% if prog.logo %} card-has-logo{% endif %}">
       <div class="card-main">
-        <div class="card-meta" style="margin-bottom:6px">JWST Cycle {{ prog.cycle }} &middot; {{ prog.category }} {{ prog.id }} &middot; {{ prog.hours }} h</div>
-        <h3 class="card-title" style="font-size:1.25rem">{{ prog.acronym }}</h3>
+        <div class="card-meta" style="margin-bottom:6px">JWST Cycle {{ prog.cycle }} &middot; {{ prog.category }} {{ prog.id }}{% if prog.hours %} &middot; {{ prog.hours }} h{% endif %}</div>
+        <h3 class="card-title" style="font-size:1.25rem">{% if prog.acronym %}{{ prog.acronym }}{% else %}JWST {{ prog.category }} {{ prog.id }}{% endif %}</h3>
         <p class="body-text" style="margin:4px 0 8px">{{ prog.title }}</p>
         <div class="card-meta"><span class="pill{% if prog.role == 'Co-Investigator' %} fresh{% endif %}">{{ prog.role }}</span>PI {{ prog.pi }}</div>
         <div class="card-links"><a href="{{ prog.url }}">Programme information</a></div>

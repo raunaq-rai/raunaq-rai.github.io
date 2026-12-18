@@ -1,5 +1,7 @@
 # One entry per JWST observing programme, in the order they should appear.
 # Fields: acronym, title, id, cycle, category, hours, role, pi, url, logo.
+# `acronym` and `hours` are optional: without an acronym the card is headed
+# with the programme number, and without hours that figure is left out.
 #
 # `logo` is optional; where present the card shows it alongside the text.
 #
@@ -20,6 +22,14 @@
   pi: Tommaso L. Treu
   url: https://www.stsci.edu/jwst/science-execution/program-information?id=9645
   logo: /assets/img/daje-logo.jpg
+
+- title: "Unveiling the hidden nature of highly-ionizing objects at cosmic dawn"
+  id: 9695
+  cycle: 5
+  category: GO
+  role: Contributor
+  pi: Marco Castellano
+  url: https://www.stsci.edu/jwst/science-execution/program-information?id=9695
 
 - acronym: OMEGA
   title: "Unveiling Early Cosmic Enrichment: Direct Metallicities in z>6 Galaxies from Deep JWST Spectroscopy"
